@@ -408,6 +408,10 @@ abstract class Falcon_Connector {
 			<?php
 			foreach ( $sites as $site ):
 				$details = get_blog_details( $site );
+				if ( false === $details ) {
+					continue;
+				}
+
 				$settings = $this->get_settings_for_user( $user->ID, $site );
 
 				$title = esc_html( $details->blogname ) . '<br >';
